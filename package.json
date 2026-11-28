@@ -1,0 +1,59 @@
+{
+  "name": "bb-plugin-minimax",
+  "version": "0.1.3",
+  "type": "module",
+  "description": "Use your MiniMax Code account in BB threads through ACP.",
+  "license": "MIT",
+  "repository": "github:dionis-d/bb-plugin-minimax",
+  "files": [
+    "server.ts",
+    "host.ts",
+    "dist/*.js",
+    "dist/*.meta.json",
+    "skills",
+    "PLUGIN_OVERVIEW.md",
+    "assets/models.png",
+    "assets/minimax.svg"
+  ],
+  "engines": {
+    "bb": ">=0.50.1",
+    "bbPluginSdk": ">=0.6.157 <0.7"
+  },
+  "bb": {
+    "name": "MiniMax Code",
+    "description": "Start a thread with the MiniMax Code CLI on your agent host. Choose a model, review tool requests, and continue earlier sessions using your existing CLI account.",
+    "branding": {
+      "icon": "./assets/minimax.svg"
+    },
+    "server": "./server.ts",
+    "host": "./host.ts",
+    "skills": [
+      "skills"
+    ]
+  },
+  "scripts": {
+    "build": "bb plugin build",
+    "check": "tsc --noEmit",
+    "test": "node --test tests/provider.test.mjs",
+    "smoke": "node tests/smoke.mjs"
+  },
+  "dependencies": {
+    "@get-bb/plugin-sdk": "0.6.157",
+    "zod": "^4.6.5"
+  },
+  "devDependencies": {
+    "typescript": "~5.9.3"
+  },
+  "bbMarketplace": {
+    "category": "agents-and-providers",
+    "screenshots": [
+      "./assets/models.png"
+    ]
+  },
+  "keywords": [
+    "bb-plugin",
+    "minimax",
+    "acp",
+    "coding-agent"
+  ]
+}
